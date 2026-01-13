@@ -1,0 +1,21 @@
+name: Test Composite Action
+
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: 'Name to greet'
+        required: false
+        default: 'GitHub Actions'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run hello-world composite action
+        uses: ./.github/actions/hello-world
+        with:
+          name: ${{ inputs.name }}
